@@ -291,6 +291,11 @@ export default function DashboardPage() {
                 <button className="refresh-button" onClick={() => void loadAggregation()} disabled={aggregationLoading} aria-label="به‌روزرسانی نمودار"><RefreshCw size={16} className={aggregationLoading ? "spin" : ""} /></button>
               </div>
 
+              <div className="chart-date-controls">
+                <label><span>از تاریخ (UTC)</span><input type="datetime-local" value={from} onChange={(event) => setFrom(event.target.value)} /></label>
+                <label><span>تا تاریخ (UTC)</span><input type="datetime-local" value={to} onChange={(event) => setTo(event.target.value)} /></label>
+              </div>
+
               <div className="chart-meta">
                 <div className="chart-current"><strong>{aggregation?.buckets.length ? number(aggregation.buckets[aggregation.buckets.length - 1].average) : "—"}</strong><span>{selectedMetric.unit}</span><small>میانگین آخرین بازه</small></div>
                 <div className="chart-legend"><span className="legend-line" /> میانگین <span className="legend-dot" /> تعداد رکورد</div>
