@@ -118,7 +118,7 @@ export default function DashboardPage() {
   const [processingError, setProcessingError] = useState("");
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [activeNav, setActiveNav] = useState("overview");
-  const [mobileMenu, setMobileMenu] = useState(false);
+  const [mobileMenu, setMobileMenu] = useState(false);\n  const [healthStatus, setHealthStatus] = useState<"checking" | "online" | "offline">("checking");
 
   const selectedMetric = metrics.find((item) => item.id === metric) ?? metrics[0];
   const selectedDevice = devices.find((item) => item.id === deviceId) ?? devices[0];
@@ -239,7 +239,7 @@ export default function DashboardPage() {
             <div className="breadcrumb"><span>فضای کاری</span><span className="crumb-slash">/</span><strong>نمای کلی</strong></div>
           </div>
           <div className="topbar-left">
-            <div className="system-status"><span className="status-dot" /> سرویس پایش <b>فعال</b></div>
+            <div className="system-status"><span className={`status-dot ${healthStatus}`} /> سرویس پایش <b>{healthStatus === "online" ? "متصل" : healthStatus === "offline" ? "قطع" : "در حال بررسی"}</b></div>
             <button className="icon-button" aria-label="جستجو"><Search size={18} /></button>
             <button className="icon-button notification-button" aria-label="اعلان‌ها"><Bell size={18} /><i /></button>
             <div className="top-avatar">RO</div>
@@ -319,7 +319,7 @@ export default function DashboardPage() {
                 <div><div className="section-kicker">زیرساخت</div><h2>وضعیت دستگاه‌ها</h2><p>دستگاه‌های تعریف‌شده در مجموعه داده</p></div>
                 <button className="more-button" aria-label="بیشتر">•••</button>
               </div>
-              <div className="device-summary"><div className="device-summary-icon"><Cpu size={19} /></div><div><strong>{number(devices.length)} دستگاه</strong><span>در فهرست پایش</span></div><div className="online-count"><i /> {number(devices.length)} آنلاین</div></div>
+              <div className="device-summary"><div className="device-summary-icon"><Cpu size={19} /></div><div><strong>{number(devices.length)} دستگاه</strong><span>در فهرست پایش</span></div><div className="online-count"><i /> {number(devices.length)} تعریف‌شده</div></div>
               <div className="device-list">
                 {devices.map((device, index) => {
                   const Icon = index === 0 || index === 1 ? Gauge : index === 2 ? Waves : Cpu;
@@ -327,12 +327,12 @@ export default function DashboardPage() {
                     <button className={deviceId === device.id ? "device-row selected" : "device-row"} key={device.id} onClick={() => setDeviceId(device.id)}>
                       <div className="device-type-icon"><Icon size={18} /></div>
                       <div className="device-details"><strong>{device.id}</strong><span>{device.name} · {device.area}</span></div>
-                      <span className="device-state"><i /> فعال</span>
+                      <span className="device-state configured"><i /> تعریف‌شده</span>
                     </button>
                   );
                 })}
               </div>
-              <div className="device-footnote"><Signal size={14} /> وضعیت اتصال از API سلامت دستگاه دریافت نمی‌شود.</div>
+              <div className="device-footnote"><Signal size={14} /> وضعیت اتصال مستقل هر دستگاه در API فعلی ارائه نشده است.</div>
             </article>
           </section>
 
