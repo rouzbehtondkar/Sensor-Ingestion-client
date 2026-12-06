@@ -121,7 +121,6 @@ export default function DashboardPage() {
   const [mobileMenu, setMobileMenu] = useState(false);\n  const [healthStatus, setHealthStatus] = useState<"checking" | "online" | "offline">("checking");
 
   const selectedMetric = metrics.find((item) => item.id === metric) ?? metrics[0];
-  const selectedDevice = devices.find((item) => item.id === deviceId) ?? devices[0];
 
   const loadAggregation = useCallback(async () => {
     setAggregationLoading(true);
