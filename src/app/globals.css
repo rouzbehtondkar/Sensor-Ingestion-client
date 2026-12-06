@@ -117,6 +117,9 @@ h1 span { color: #72dfc1; }
 .select-control select option { color: #eaf3f0; background: #14242b; }
 .select-control > svg { position: absolute; left: 7px; pointer-events: none; color: #72878e; }
 .refresh-button { height: 34px; width: 35px; display: grid; place-items: center; color: #85a09e; border: 1px solid #2a3d45; background: #13232a; border-radius: 7px; }
+.chart-date-controls { display: flex; gap: 9px; margin-top: 11px; }
+.chart-date-controls label { display: flex; align-items: center; gap: 7px; color: #7f9399; font-size: 9px; background: #13232a; border: 1px solid #2a3d45; border-radius: 7px; padding: 5px 8px; }
+.chart-date-controls input { width: 145px; color: #dce8e4; background: transparent; border: 0; outline: 0; font: inherit; color-scheme: dark; direction: ltr; font-family: 'Vazirmatn', sans-serif; font-size: 9px; }
 .chart-meta { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 18px; }
 .chart-current { display: flex; align-items: baseline; gap: 5px; }
 .chart-current strong { font-size: 22px; }
@@ -238,7 +241,7 @@ h1 span { color: #72dfc1; }
   .select-control span { font-size: 8px; }
   .select-control select { font-size: 9px; max-width: 68px; }
   .chart-wrap { height: 180px; }
-  .chart-meta { margin-top: 15px; }
+  .chart-date-controls { flex-wrap: wrap; }\n  .chart-date-controls label { flex: 1; min-width: 0; justify-content: space-between; }\n  .chart-date-controls input { width: 125px; }\n  .chart-meta { margin-top: 15px; }
   .chart-current strong { font-size: 19px; }
   .chart-legend { font-size: 8px; }
   .bottom-grid { grid-template-columns: 1fr; }
