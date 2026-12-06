@@ -68,6 +68,8 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 .system-status { display: flex; align-items: center; gap: 7px; color: #9aabae; font-size: 10px; }
 .system-status b { color: #63dcb9; font-weight: 500; }
 .status-dot, .sync-pulse { width: 7px; height: 7px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 0 4px rgba(56,214,174,.09); }
+.status-dot.offline { background: #ef7777; box-shadow: 0 0 0 4px rgba(239,119,119,.1); }
+.status-dot.checking { background: #e8b866; box-shadow: 0 0 0 4px rgba(232,184,102,.1); }
 .icon-button { position: relative; width: 34px; height: 34px; border: 1px solid #263940; border-radius: 9px; color: #91a3a8; background: #14232a; display: grid; place-items: center; }
 .notification-button i { position: absolute; width: 5px; height: 5px; top: 7px; left: 7px; background: #f0b765; border-radius: 50%; border: 1px solid #14232a; }
 .top-avatar { width: 34px; height: 34px; border-radius: 50%; }
@@ -151,7 +153,8 @@ h1 span { color: #72dfc1; }
 .device-details strong, .device-details span { display: block; }
 .device-details strong { font-size: 10px; direction: ltr; text-align: right; }
 .device-details span { color: #7d9096; font-size: 9px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.device-state { color: #62d7b6; display: flex; align-items: center; gap: 5px; font-size: 9px; }
+.device-state { color: #9aabae; display: flex; align-items: center; gap: 5px; font-size: 9px; }
+.device-state.configured i { background: #82949a; }
 .device-footnote { display: flex; align-items: center; gap: 6px; color: #6f858b; font-size: 8px; margin-top: 13px; }
 .bottom-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 17px; }
 .processing-panel, .alerts-panel { min-height: 225px; }
