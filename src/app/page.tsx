@@ -148,6 +148,9 @@ export default function DashboardPage() {
 
   useEffect(() => {
     void loadAggregation();
+    fetch("/api/health", { cache: "no-store" })
+      .then((response) => setHealthStatus(response.ok ? "online" : "offline"))
+      .catch(() => setHealthStatus("offline"));
   }, [loadAggregation]);
 
   const runIngestion = async () => {
