@@ -118,7 +118,8 @@ export default function DashboardPage() {
   const [processingError, setProcessingError] = useState("");
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [activeNav, setActiveNav] = useState("overview");
-  const [mobileMenu, setMobileMenu] = useState(false);\n  const [healthStatus, setHealthStatus] = useState<"checking" | "online" | "offline">("checking");
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [healthStatus, setHealthStatus] = useState<"checking" | "online" | "offline">("checking");
 
   const selectedMetric = metrics.find((item) => item.id === metric) ?? metrics[0];
 
